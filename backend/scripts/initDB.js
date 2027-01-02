@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "../config/loadEnv.js";
 import mongoose from "mongoose";
 import AchievementPost from "../models/AchievementPost.js";
 import User from "../models/User.js";
