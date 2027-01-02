@@ -1,14 +1,25 @@
-import "dotenv/config";
+import "../config/loadEnv.js";
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import User from "../models/User.js";
+import { validateAuthConfig } from "../auth/config.js";
 
 const email = `test-${randomUUID()}@example.invalid`;
 
 try {
+  if (!process.env.MONGODB_URI) {
+    throw new Error("MONGODB_URI is missing");
+  }
+
+  validateAuthConfig();
   await mongoose.connect(process.env.MONGODB_URI);
+
+  if (mongoose.connection.name !== "ideaverse") {
+    throw new Error("Database smoke test must run against the ideaverse database");
+  }
+
   console.log("Database connected successfully");
 
   const password = await bcrypt.hash(randomUUID(), 12);
